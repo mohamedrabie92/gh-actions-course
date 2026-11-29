@@ -3,8 +3,8 @@ async function name() {
     try{
     const prTitle = core.getInput('pr-title');
     if (prTitle.startsWith('feat')) {
-        core.info('PR is a feature ')
-    } else{
+        core.info('PR is a feature ');
+    } else {
         core.setFailed('Pr is not a feature');
     }
 
@@ -13,4 +13,4 @@ async function name() {
     }
 }
 
-run()
+run();
