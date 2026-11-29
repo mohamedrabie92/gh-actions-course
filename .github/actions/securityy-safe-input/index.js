@@ -1,16 +1,16 @@
-const core = require("@actions/core");
-async function name() {
-    try{
+const core = require('@actions/core');
+
+async function run() {
+  try {
     const prTitle = core.getInput('pr-title');
     if (prTitle.startsWith('feat')) {
-        core.info('PR is a feature ');
+      core.info('PR is a feature');
     } else {
-        core.setFailed('Pr is not a feature');
+      core.setFailed('PR is not a feature');
     }
-
-    }catch (e){
-        core.setFailed(e.message);
-    }
+  } catch (e) {
+    core.setFailed(e.message);
+  }
 }
 
 run();
