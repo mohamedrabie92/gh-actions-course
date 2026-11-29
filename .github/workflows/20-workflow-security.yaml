@@ -22,7 +22,7 @@ jobs:
                     exit 1
                     fi
 
-     safer-pr:
+    safer-pr:
         runs-on: ubuntu-latest
         steps:
             - name: Checkout Code
@@ -39,5 +39,17 @@ jobs:
                     echo "PR is not a feature"
                     exit 1
                     fi
+
+
+    js-safer-pr:
+            runs-on: ubuntu-latest
+            steps:
+                - name: Checkout Code
+                  uses: actions/checkout@v7
+
+                - name: Check PR title
+                  uses: ./github/actions/securityy-safe-input
+                  with:
+                    pr-title:  ${{ github.event.pull_request.title }}
 
 

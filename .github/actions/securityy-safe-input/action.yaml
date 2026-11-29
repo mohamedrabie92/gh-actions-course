@@ -1,0 +1,12 @@
+name: Safe Title Check
+description: Safely Checks the title of a PR.
+
+inputs:
+  pr-title:
+    description: The PR title
+    required: true
+
+runs:
+  using: node24
+  main: index.js
+  
